@@ -45,7 +45,7 @@ local titleBar = make("Frame", {
 }, frame)
 make("UICorner", {CornerRadius = UDim.new(0, 12)}, titleBar)
 make("TextLabel", {
-    Size = UDim2.new(1, -42, 1, 0),
+    Size = UDim2.new(1, -80, 1, 0),
     Position = UDim2.new(0, 10, 0, 0),
     BackgroundTransparency = 1,
     Text = "TITAN TOWER DEFENSE | TRADE HUB",
@@ -53,6 +53,17 @@ make("TextLabel", {
     TextSize = 13,
     Font = Enum.Font.GothamBold,
     TextXAlignment = Enum.TextXAlignment.Left,
+}, titleBar)
+
+local minimizeButton = make("TextButton", {
+    Name = "Minimize",
+    Size = UDim2.new(0, 30, 0, 30),
+    Position = UDim2.new(1, -72, 0, 6),
+    BackgroundColor3 = Color3.fromRGB(75, 90, 120),
+    Text = "-",
+    TextColor3 = Color3.new(1, 1, 1),
+    TextSize = 20,
+    Font = Enum.Font.GothamBold,
 }, titleBar)
 
 make("TextButton", {
@@ -66,6 +77,19 @@ make("TextButton", {
     Font = Enum.Font.GothamBold,
 }, titleBar).MouseButton1Click:Connect(function()
     gui:Destroy()
+end)
+
+local isMinimized = false
+local fullSize = frame.Size
+minimizeButton.MouseButton1Click:Connect(function()
+    isMinimized = not isMinimized
+    for _, child in ipairs(frame:GetChildren()) do
+        if child ~= titleBar then
+            child.Visible = not isMinimized
+        end
+    end
+    frame.Size = isMinimized and UDim2.new(0, 340, 0, 42) or fullSize
+    minimizeButton.Text = isMinimized and "+" or "-"
 end)
 
 -- Permite mover la ventana arrastrando la barra superior.
